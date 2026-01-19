@@ -20,10 +20,16 @@ struct AddCardView: View {
     
     // Card colors that rotate (same as MainView)
     private let cardColors: [Color] = [
-        Color(red: 47/255, green: 86/255, blue: 237/255),   // Blue
-        Color(red: 221/255, green: 84/255, blue: 28/255),   // Orange
-        Color(red: 45/255, green: 42/255, blue: 41/255)     // Gray
+        Color(red: 47/255, green: 86/255, blue: 237/255),   // #2F56ED - Blue
+        Color(red: 221/255, green: 84/255, blue: 28/255),   // #DD541C - Orange
+        Color(red: 45/255, green: 42/255, blue: 41/255),    // #2D2A29 - Dark Gray
+        Color(red: 5/255, green: 107/255, blue: 73/255),    // #056B49 - Green
+        Color(red: 31/255, green: 111/255, blue: 122/255),  // #1F6F7A - Teal
+        Color(red: 92/255, green: 58/255, blue: 94/255),    // #5C3A5E - Purple
+        Color(red: 111/255, green: 131/255, blue: 35/255)   // #6F8323 - Olive
     ]
+    
+    @State private var startingColorIndex = Int.random(in: 0..<7)
     
     enum Field: Hashable { case word, meaning }
     
@@ -95,7 +101,9 @@ struct AddCardView: View {
         }
         .navigationBarHidden(true)
         .ignoresSafeArea(.keyboard)
-        .onAppear { focusedField = .word }
+        .task {
+            focusedField = .word
+        }
     }
     
     @ViewBuilder

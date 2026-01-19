@@ -43,10 +43,16 @@ struct MainView: View {
     
     // Card colors that rotate
     private let cardColors: [Color] = [
-        Color(red: 47/255, green: 86/255, blue: 237/255),   // #2F56ED
-        Color(red: 221/255, green: 84/255, blue: 28/255),   // #DD541C
-        Color(red: 45/255, green: 42/255, blue: 41/255)     // #2D2A29
+        Color(red: 47/255, green: 86/255, blue: 237/255),   // #2F56ED - Blue
+        Color(red: 221/255, green: 84/255, blue: 28/255),   // #DD541C - Orange
+        Color(red: 45/255, green: 42/255, blue: 41/255),    // #2D2A29 - Dark Gray
+        Color(red: 5/255, green: 107/255, blue: 73/255),    // #056B49 - Green
+        Color(red: 31/255, green: 111/255, blue: 122/255),  // #1F6F7A - Teal
+        Color(red: 92/255, green: 58/255, blue: 94/255),    // #5C3A5E - Purple
+        Color(red: 111/255, green: 131/255, blue: 35/255)   // #6F8323 - Olive
     ]
+    
+    @State private var startingColorIndex = Int.random(in: 0..<7)
     
     private var greeting: String {
         let hour = Calendar.current.component(.hour, from: Date())
@@ -80,7 +86,7 @@ struct MainView: View {
         for i in 1..<4 {  // Show cards at positions 1, 2, 3 behind the top card
             let cardIndex = currentIndex + i
             if cardIndex < appState.cards.count {
-                let colorIndex = cardIndex % 3
+                let colorIndex = (cardIndex + startingColorIndex) % cardColors.count
                 cards.append((i, appState.cards[cardIndex], colorIndex))
             }
         }
@@ -300,7 +306,7 @@ struct MainView: View {
     
     @ViewBuilder
     private func mainCard(_ card: Card) -> some View {
-        let colorIndex = currentIndex % 3
+        let colorIndex = (currentIndex + startingColorIndex) % cardColors.count
         
         cardColors[colorIndex]
             .aspectRatio(3/4, contentMode: .fit)

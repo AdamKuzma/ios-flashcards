@@ -102,6 +102,7 @@ struct HomeView: View {
                 .opacity(showAddButton ? 1 : 0)
             }
         }
+        .ignoresSafeArea(.keyboard)
         .onAppear {
             guard !hasAnimatedEntrance else { return }
             hasAnimatedEntrance = true
