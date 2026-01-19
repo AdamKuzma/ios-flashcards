@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>UIAppFonts</key>
+	<array>
+		<string>kalice.ttf</string>
+		<string>selecta.otf</string>
+		<string>selecta-Medium.otf</string>
+		<string>selecta-Bold.otf</string>
+		<string>tiemposText.otf</string>
+		<string>tiemposText-Medium.otf</string>
+		<string>tiemposText-Bold.otf</string>
+	</array>
+</dict>
+</plist>
